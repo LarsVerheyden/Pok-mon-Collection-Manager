@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/layout') %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <div class="container mt-4">
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <h2 class="card-title"><%= attack.name %></h2>
+        <p class="card-text"><%= attack.description %></p>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>Power:</strong> <%= attack.power %></li>
+          <li class="list-group-item"><strong>Accuracy:</strong> <%= attack.accuracy %>%</li>
+        </ul>
+        <p class="mt-3"><strong>Used by:</strong>
+          <% if (users.length > 0) { %>
+            <% users.forEach((pokemon, i) => { %>
+              <a href="/pokemon/<%= pokemon.id %>"><%= pokemon.name %></a><%= i < users.length - 1 ? ', ' : '' %>
+            <% }); %>
+          <% } else { %>
+            <em>None</em>
+          <% } %>
+        </p>
+      </div>
+    </div>
+  </div>
+  <%- include('partials/scripts') %>
+</body>
+</html>

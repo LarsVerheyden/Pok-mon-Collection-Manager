@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/layout') %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <div class="container mt-4">
+    <h2>Edit <%= pokemon.name %></h2>
+    <form method="POST" action="/pokemon/<%= pokemon.id %>/edit">
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-control" name="name" value="<%= pokemon.name %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">HP</label>
+        <input type="number" class="form-control" name="hp" value="<%= pokemon.hp %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Rarity</label>
+        <select class="form-select" name="rarity" required>
+          <option value="Common" <%= pokemon.rarity === 'Common' ? 'selected' : '' %>>Common</option>
+          <option value="Rare" <%= pokemon.rarity === 'Rare' ? 'selected' : '' %>>Rare</option>
+          <option value="Legendary" <%= pokemon.rarity === 'Legendary' ? 'selected' : '' %>>Legendary</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" name="description" rows="3" required><%= pokemon.description %></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="/pokemon/<%= pokemon.id %>" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+  <%- include('partials/scripts') %>
+</body>
+</html>

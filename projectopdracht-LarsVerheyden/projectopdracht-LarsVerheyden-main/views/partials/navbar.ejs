@@ -1,0 +1,24 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="/">Pokédex</a>
+    <a class="navbar-brand" href="/attacks">Attacks</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <% if (user) { %>
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center ms-auto">
+          <form class="d-flex mb-2 mb-lg-0 me-lg-2" action="/" method="get">
+            <input class="form-control me-2" type="search" name="search" 
+              placeholder="Filter by name" value="<%= typeof search !== 'undefined' ? search : '' %>">
+            <button class="btn btn-outline-light" type="submit">Search</button>
+          </form>
+          <form method="POST" action="/logout" class="d-inline">
+            <button type="submit" class="btn btn-outline-danger">Logout</button>
+          </form>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</nav>

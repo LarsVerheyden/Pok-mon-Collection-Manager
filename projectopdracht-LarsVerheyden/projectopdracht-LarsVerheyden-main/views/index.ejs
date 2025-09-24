@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/layout') %>
+</head>
+<body>
+  <%- include('partials/navbar', { search: typeof search !== 'undefined' ? search : '' }) %>
+  
+  <div class="container">
+    <h1>All Pokémon:</h1>
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <% fieldsToShow.forEach(field => { %>
+            <th>
+              <a href="/?sort=<%= field %>&order=asc<% if (search) { %>&search=<%= encodeURIComponent(search) %><% } %>">↑</a>
+              <%= field.toUpperCase() %>
+              <a href="/?sort=<%= field %>&order=desc<% if (search) { %>&search=<%= encodeURIComponent(search) %><% } %>">↓</a>
+            </th>
+          <% }); %>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% pokemons.forEach(pokemon => { %>
+          <tr>
+            <% fieldsToShow.forEach(field => { %>
+              <td><%= pokemon[field] %></td>
+            <% }); %>
+            <td>
+              <a href="/pokemon/<%= pokemon.id %>" class="btn btn-sm btn-info">Details</a>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <%- include('partials/scripts') %>
+</body>
+</html>
