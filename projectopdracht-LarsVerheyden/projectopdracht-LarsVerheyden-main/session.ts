@@ -1,13 +1,13 @@
-import { mongoUri, sessionSecret } from './database';
+import { mongoUri, sessionSecret, dbName } from './database';
 
 import session from "express-session";
 import mongoDbSession from "connect-mongodb-session";
 
 const MongoDBStore = mongoDbSession(session);
 const mongoStore = new MongoDBStore({
-    uri: mongoUri,
-    collection: "sessions",
-    databaseName: "test",
+  uri: mongoUri,
+  collection: "sessions",
+  databaseName: dbName,
 });
 
 declare module 'express-session' {

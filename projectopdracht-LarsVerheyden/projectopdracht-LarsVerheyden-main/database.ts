@@ -7,6 +7,7 @@ import { MongoClient, Db, Document, Collection } from 'mongodb';
 
 export const mongoUri = process.env.MONGO_URI as string;
 export const sessionSecret = process.env.SESSION_SECRET || 'fallbackSecret';
+export const dbName = process.env.DB_NAME || 'test';
 
 let client: MongoClient;
 let db: Db;
@@ -15,7 +16,7 @@ export async function connectDB(): Promise<Db> {
   if (!client) {
     client = new MongoClient(mongoUri);
     await client.connect();
-    db = client.db('test');
+  db = client.db(dbName);
   }
   return db;
 }
